@@ -6,37 +6,50 @@
 //
 
 import SwiftUI
-
+import Combine
 
 struct ContentView: View {
     var body: some View {
         NavigationStack {
-            VStack(spacing: 20) {
-
-                Text("Main Menu")
-                    .font(.largeTitle)
-                    .fontWeight(.bold)
-                    .padding(.bottom, 20)
-
-                NavigationLink(destination: MapView()) {
-                    menuButton(title: "Map", icon: "map")
+            ScrollView {
+                VStack(spacing: 20) {
+                    
+                    Text("Main Menu")
+                        .font(.largeTitle)
+                        .fontWeight(.bold)
+                        .padding(.bottom, 20)
+                    
+                    NavigationLink(destination: MapView()) {
+                        menuButton(title: "Map", icon: "map")
+                    }
+                    
+                    NavigationLink(destination: GoldView()) {
+                        menuButton(title: "Gold", icon: "dollarsign.circle")
+                    }
+                    
+                    NavigationLink(destination: StrongholdView()) {
+                        menuButton(title: "Stronghold", icon: "shield")
+                    }
+                    
+                    NavigationLink(destination: NPCView()) {
+                        menuButton(title: "NPC", icon: "person.2")
+                    }
+                    
+                    NavigationLink(destination: CityNotesView()) {
+                        menuButton(title: "City Notes", icon: "building.2")
+                    }
+                    
+                    NavigationLink(destination: MagicItemsView()) {
+                        menuButton(title: "Magic Items", icon: "wand.and.stars")
+                    }
+                    
+                    NavigationLink(destination: FavoritesView()) {
+                        menuButton(title: "Favorites", icon: "heart.fill")
+                    }
+                    Spacer()
                 }
-
-                NavigationLink(destination: GoldView()) {
-                    menuButton(title: "Gold", icon: "dollarsign.circle")
-                }
-
-                NavigationLink(destination: StrongholdView()) {
-                    menuButton(title: "Stronghold", icon: "shield")
-                }
-
-                NavigationLink(destination: NPCView()) {
-                    menuButton(title: "NPC", icon: "person.2")
-                }
-
-                Spacer()
+                .padding()
             }
-            .padding()
             .navigationTitle("Home")
         }
     }
@@ -56,4 +69,6 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .environmentObject(StoreFavorite())
+        .environmentObject(CityNotesStore())
 }

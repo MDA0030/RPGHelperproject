@@ -7,6 +7,7 @@
 
 
 import SwiftUI
+import Combine
 
 //struct for data values that makeup a NPC
 struct NPCValues {
@@ -167,6 +168,8 @@ struct NPCGenerator {
 struct NPCView: View {
 
     @State private var npc: NPCValues? = nil
+    @State private var saveId: UUID? = nil
+    @EnvironmentObject private var favorites: StoreFavorite
 
     var body: some View {
         ScrollView {
@@ -179,6 +182,7 @@ struct NPCView: View {
                 // button to generate random NPC
                 Button {
                     npc = NPCGenerator.generateNPC()
+                    saveId = nil
                 } label: {
                     Text("Generate NPC")
                         .fontWeight(.semibold)
@@ -192,6 +196,12 @@ struct NPCView: View {
                 }
 
                 if let npc = npc {
+                    
+                    FavoriteItButton(
+                        isFavorite: favorites.isFavorite(id: saveId))
+                     {toggleAFavorite(npc)
+                    }
+                    
 
                     // NPC Image (pseudo random)
                     if let imageName = npc.imageName {
@@ -243,6 +253,31 @@ struct NPCView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
     
+    private func toggleAFavorite(_ npc: NPCValues) {
+        if let id = saveId, favorites.isFavorite(id: id) {
+            favorites.remove(id: id)
+            return
+        }
+        let item = FavoriteData(
+            faveType: .npc,
+            title: "\(npc.race) \(npc.playerClass)",
+            details: [
+                "Alignment: \(npc.chaoticLaw)",
+                "Race: \(npc.race)",
+                "Age: \(npc.age)",
+                "Player Class: \(npc.playerClass)",
+                "Hit Points: \(npc.hp)",
+                "Level: \(npc.level)",
+                "Home Town: \(npc.homeTown)",
+                "Basic Gear: \(npc.basicGear)",
+                "Weapon: \(npc.weapon)",
+                "Extra Gear: \(npc.extraGear)"],
+            imageName: npc.imageName
+        )
+        favorites.add(item)
+        saveId = item.id
+    }
+    
     //label for NPC
     private func npcLabel(
         _ title: String,
@@ -263,4 +298,5 @@ struct NPCView: View {
     NavigationStack {
         NPCView()
     }
+    .environmentObject(StoreFavorite())
 }

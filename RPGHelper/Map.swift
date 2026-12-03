@@ -7,10 +7,16 @@
 
 
 import SwiftUI
+import Combine
+import Foundation
 
 
 struct MapView: View {
 
+    
+    @EnvironmentObject private var favorites: StoreFavorite
+    @State private var saveId: UUID? = nil
+    
     // selected map environment
     @State private var selectedEnvironment = "city"
 
@@ -86,6 +92,13 @@ struct MapView: View {
                 )
             }
             .padding(.horizontal)
+            
+            FavoriteItButton(isFavorite: favorites.isFavorite(id: saveId)) {
+                toggleAFavorite()
+            }
+            .disabled(randomMap.isEmpty)
+            .padding(.horizontal)
+    
 
             //map grid
             if randomMap.isEmpty {
@@ -158,6 +171,27 @@ struct MapView: View {
         }
 
         randomMap = newMap
+        
+        //no new saved map
+        saveId = nil
+    }
+    
+    // func to toggle favorite on and off
+    private func toggleAFavorite() {
+        if let id = saveId, favorites.isFavorite(id: id) {
+            favorites.remove(id: id)
+            return
+        }
+        let environmentName = environments.first(where: {$0.0 == selectedEnvironment})?.1 ?? "Map"
+        
+        let item = FavoriteData(
+        faveType: .map,
+        title: "\(environmentName) Map",
+        details: ["Enivornment: \(environmentName)", "100 tiles (10 x 10)"],
+        mapTiles: randomMap
+        )
+        favorites.add(item)
+        saveId = item.id
     }
     
     //case switch of ratios for different maps
@@ -218,4 +252,5 @@ struct MapView: View {
     NavigationStack {
         MapView()
     }
+    .environmentObject(StoreFavorite())
 }

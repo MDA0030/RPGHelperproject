@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct StrongholdView: View {
+    
+    
 
     @State private var strongholdType = ""
     @State private var strongholdWall = ""

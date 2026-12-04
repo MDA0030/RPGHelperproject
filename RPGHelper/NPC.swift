@@ -4,7 +4,7 @@
 //
 //  Created by matt on 10/26/26.
 //
-
+//  Image credits: drow1-7 Craftpix.net free use, dwarf1-2, elf 2-5, human 2-6, human F1 Fan content for personal use mythjourney.com
 
 import SwiftUI
 import Combine

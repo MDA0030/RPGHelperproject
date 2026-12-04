@@ -1,8 +1,9 @@
 //
 //  Gold.swift
-//
-//
 //  Created by matt on 10/26/26.
+//
+//  Credit Treasure image to Janos Venczark from Unsplash.com free use license (free use personal and commercial license)
+//
 //
 
 

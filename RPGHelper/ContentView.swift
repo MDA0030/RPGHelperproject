@@ -1,8 +1,9 @@
 //
 //  ContentView.swift
 //
-//
 //  Created by matt on 10/26/26.
+//
+//  Credit mainmenu image to Janos Metropolitan Musuem of Art from Unsplash.com free use license (free use personal and commercial license)
 //
 
 import SwiftUI

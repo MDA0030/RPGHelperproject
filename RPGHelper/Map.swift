@@ -4,7 +4,7 @@
 //
 //  Created by matt on 10/26/26.
 //
-
+// Image credits:grass,grass1-3 Opengameart.org free use by artists Zabin, Daneekin, Jerel, Hyptosis, Redshrike, Bertram. mountain Artist Darah Cleanpng.com free use. hills Opengameart.org free use, hills2 artist Erxer1 Opengameart.org free use, grass1 Dreamstime royalty free, grass 2-3 Opengameart.org free use by artists Zabin, Daneekin, Jerel, Hyptosis, Redshrike, Bertram, forest free use by ryankoo97, river & lake Pixlart.com free use, city 1-10 Opengameart.org free use
 
 import SwiftUI
 import Combine

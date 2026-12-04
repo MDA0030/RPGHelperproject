@@ -1,8 +1,10 @@
 //
 //  CityNotes.swift
 //  RPGHelper
-//
 //  Created by matt on 12/1/26.
+//
+//  Credit city0 image to Linus Sandvide from Unsplash.com free use license (free use personal and commercial license)
+//  Credit images humantown1-7, elf1-2, dw1 and de1-de2 to OpenAI (free use personal and commercial)
 //
 
 import Foundation

@@ -3,7 +3,8 @@
 //
 //
 //  Created by matt on 10/26/26.
-// Marble image credit to H&CO from Unsplash.com free use licence
+//
+// Marble image credit to H&CO from Unsplash.com free use licence (personal and commercial)
 //
 
 import SwiftUI

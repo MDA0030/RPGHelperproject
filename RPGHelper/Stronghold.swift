@@ -3,14 +3,16 @@
 //
 //
 //  Created by matt on 10/26/26.
+// Marble image credit to H&CO from Unsplash.com free use licence
 //
 
 import SwiftUI
+import Combine
 
 struct StrongholdView: View {
     
-    
-
+    @State private var saveId: UUID? = nil
+    @EnvironmentObject private var favorites: StoreFavorite
     @State private var strongholdType = ""
     @State private var strongholdWall = ""
     @State private var strongholdTower = ""
@@ -70,6 +72,28 @@ struct StrongholdView: View {
 
         let randomCost = Int.random(in: 4000..<31000)
         strongholdCost = randomCost / 2
+        saveId = nil
+    }
+    
+    private func toggleAFavorite() {
+        if let id = saveId, favorites.isFavorite(id: id) {
+            favorites.remove(id: id)
+            return
+        }
+        
+        let item = FavoriteData(
+            faveType: .stronghold,
+            title: strongholdType,
+            details: [
+                "Cost: \(strongholdCost)",
+                "Type: \(strongholdType)",
+                "Wall: \(strongholdWall)",
+                "Tower: \(strongholdTower)",
+                "Unique: \(strongholdUnique)",
+                "Forge: \(strongholdForge)",
+                "Time: \(strongholdTime)" ])
+        favorites.add(item)
+        saveId = item.id
     }
     
     
@@ -101,8 +125,22 @@ struct StrongholdView: View {
                         RoundedRectangle(cornerRadius: 12)
                     )
             }
+            FavoriteItButton(isFavorite: favorites.isFavorite(id: saveId)) {
+                toggleAFavorite()
+            }
+            .disabled(strongholdType.isEmpty)
         }
         .padding()
+        .background(Color.white)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .padding(.horizontal)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            Image("marble")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+        }
         .navigationTitle("Stronghold")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -113,4 +151,5 @@ struct StrongholdView: View {
     NavigationStack {
         StrongholdView()
     }
+    .environmentObject(StoreFavorite())
 }

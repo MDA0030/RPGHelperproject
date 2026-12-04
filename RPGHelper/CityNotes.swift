@@ -111,6 +111,20 @@ struct CityNotesView : View {
     }
         .navigationTitle("City Notes")
         .navigationBarTitleDisplayMode(.inline)
+        .scrollContentBackground(.hidden)
+        .background {
+            Color.clear
+                .overlay {
+                    Image("city0")
+                        .resizable()
+                        .scaledToFill()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .clipped()
+                        .opacity(0.8)
+                        }
+                .clipped()
+                .ignoresSafeArea()
+                }
         }
     }
   
@@ -219,7 +233,7 @@ struct CityDetailView: View {
                 .resizable()
                 .interpolation(.none)
                 .scaledToFill()
-                .opacity(0.25)
+                .opacity(0.8)
                 .ignoresSafeArea()
         }
         .alert("New Note", isPresented: $showNoteAlert) {

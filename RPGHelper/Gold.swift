@@ -84,6 +84,7 @@ struct GoldView: View {
         ScrollView {
             VStack(spacing: 20) {
 
+                
                 Text("Treasure Generator")
                     .font(.largeTitle.bold())
 
@@ -144,6 +145,13 @@ struct GoldView: View {
         }
         .navigationTitle("Gold")
         .navigationBarTitleDisplayMode(.inline)
+        .background {
+            Image("treasure")
+                .resizable()
+                .scaledToFit()
+                .clipped()
+                .opacity(0.35)
+        }
     }
 
 

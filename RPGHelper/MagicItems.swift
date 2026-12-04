@@ -122,6 +122,7 @@ class MagicItemsDb: ObservableObject {
             let matchesSearch = textForSearch.isEmpty
             || item.itemName.lowercased().contains(textForSearch.lowercased())
             || item.itemDescript.lowercased().contains(textForSearch.lowercased())
+            || item.itemClass.contains { $0.lowercased().contains(textForSearch.lowercased()) }
             return matchesClass && matchesSearch
             }
         }

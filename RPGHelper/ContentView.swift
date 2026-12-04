@@ -51,6 +51,19 @@ struct ContentView: View {
                 .padding()
             }
             .navigationTitle("Home")
+            .background {
+                Color.clear
+                    .overlay {
+                        Image("mainmenu")
+                            .resizable()
+                            .scaledToFill()
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .clipped()
+                            .opacity(0.9)
+                    }
+                    .clipped()
+                    .ignoresSafeArea()
+            }
         }
     }
 

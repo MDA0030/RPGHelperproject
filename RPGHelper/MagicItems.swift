@@ -9,6 +9,7 @@ import SwiftUI
 import SQLite3
 import Combine
 
+//struct for magic item, item name, item usable by archtype and item description and id
 struct MagicItems: Identifiable {
     let itemId: Int
     let itemName: String
@@ -17,11 +18,13 @@ struct MagicItems: Identifiable {
     var id: Int {itemId}
 }
 
+//class to read magic item data from MagicItemSQL
 class MagicItemsDb: ObservableObject {
     @Published var classNames: [String] = []
     @Published var magicItems: [MagicItems] = []
     private var db: OpaquePointer?
     
+    //opens SQL db and reads the items and items archtype
     init() {
         openDb()
         if !tableHasData() {
@@ -31,10 +34,12 @@ class MagicItemsDb: ObservableObject {
         loadItemArchtype()
     }
     
+    //closes the SQL db
     deinit {
         sqlite3_close(db)
     }
     
+    //creates sqlite file or opens if already created
     private func openDb() {
         
         guard let folder = try? FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: true) else {
@@ -47,6 +52,7 @@ class MagicItemsDb: ObservableObject {
         }
     }
     
+    //if the table has data or a row returns true
     private func tableHasData() -> Bool {
         var statement: OpaquePointer?
         let query = "SELECT COUNT(*) FROM magic_items;"
@@ -60,6 +66,7 @@ class MagicItemsDb: ObservableObject {
         return false
     }
     
+    //runs the SQL tables and rows
     private func runSQL() {
         var errorMsg: UnsafeMutablePointer<CChar>?
         if sqlite3_exec(db, magicItemDbSQL, nil, nil, &errorMsg) != SQLITE_OK {
@@ -70,6 +77,7 @@ class MagicItemsDb: ObservableObject {
         }
     }
     
+    //gets the list of archtypes from archgroup SQL table
     private func loadItemArchtype() {
         let query = "SELECT archtype FROM archgroup ORDER BY id;"
         var statement: OpaquePointer?
@@ -84,6 +92,7 @@ class MagicItemsDb: ObservableObject {
         classNames = loaded
     }
     
+    //gets from SQL all magic item name, charactertier, description ordered by item name
     private func loadItems() {
         let query = """
             SELECT m.id, m.item_name, m.charactertier, IFNULL(d.detailedinfo, '')
@@ -99,6 +108,7 @@ class MagicItemsDb: ObservableObject {
         }
         defer { sqlite3_finalize(statement) }
         var loaded: [MagicItems] = []
+        //splits text so classes separate
         while sqlite3_step(statement) == SQLITE_ROW {
             let classes = columnText(statement, 2)
                 .split(separator: ",")
@@ -109,6 +119,7 @@ class MagicItemsDb: ObservableObject {
         magicItems = loaded
     }
     
+    //gets column text from row and converts to string
     private func columnText(_ statement: OpaquePointer?, _ index: Int32) -> String {
         guard let cString = sqlite3_column_text(statement, index) else {
             return ""
@@ -116,6 +127,7 @@ class MagicItemsDb: ObservableObject {
         return String(cString: cString)
     }
     
+    //gets items that match textForSearch or className
     func filteredItems(textForSearch: String, className: String) -> [MagicItems] {
         return magicItems.filter { item in
             let matchesClass = className == "Every Class" || item.itemClass.contains(className)
@@ -128,7 +140,7 @@ class MagicItemsDb: ObservableObject {
         }
 }
     
-    
+    //struct for View for MagicItems screen showing items and searchbar
     struct MagicItemsView: View {
         @State private var selectedClass = "Every Class"
         @State private var textForSearch = ""
@@ -172,6 +184,7 @@ class MagicItemsDb: ObservableObject {
             .navigationBarTitleDisplayMode(.inline)
     }
         
+        //func to return data on what items are usable by an archtype or class
         private func classSummary(_ item: MagicItems) -> String {
             if item.itemClass.count >= database.classNames.count {
                 return "Usable by: Every class"

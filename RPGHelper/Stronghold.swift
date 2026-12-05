@@ -22,7 +22,7 @@ struct StrongholdView: View {
     @State private var strongholdTime = 0
     @State private var strongholdCost = 0
     
-    //button to choose random stronghold addition
+    //func to choose random stronghold addition, psuedorandom values that a DM can choose from if a player builds a stronghold
     private func strongholdButton() {
 
         let strongTypes = [
@@ -76,6 +76,7 @@ struct StrongholdView: View {
         saveId = nil
     }
     
+    //function to toggle a favorite on or off
     private func toggleAFavorite() {
         if let id = saveId, favorites.isFavorite(id: id) {
             favorites.remove(id: id)
@@ -98,6 +99,7 @@ struct StrongholdView: View {
     }
     
     
+    //white view of stronghold output with marble image around it
     var body: some View {
         VStack(spacing: 16) {
 
@@ -115,6 +117,7 @@ struct StrongholdView: View {
             Text("Forge: \(strongholdForge)")
             Text("Time: \(strongholdTime)")
 
+            //button to click for Stronghold output
             Button(action: strongholdButton) {
                 Text("Generate Stronghold")
                     .fontWeight(.semibold)
@@ -126,6 +129,7 @@ struct StrongholdView: View {
                         RoundedRectangle(cornerRadius: 12)
                     )
             }
+            //button to favorite stronghold output
             FavoriteItButton(isFavorite: favorites.isFavorite(id: saveId)) {
                 toggleAFavorite()
             }
@@ -136,6 +140,7 @@ struct StrongholdView: View {
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .padding(.horizontal)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        //marble image around stronghold output
         .background {
             Image("marble")
                 .resizable()

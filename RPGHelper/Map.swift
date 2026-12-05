@@ -4,7 +4,7 @@
 //
 //  Created by matt on 10/26/26.
 //
-// Image credits:grass,grass1-3 Opengameart.org free use by artists Zabin, Daneekin, Jerel, Hyptosis, Redshrike, Bertram. mountain Artist Darah Cleanpng.com free use. hills Opengameart.org free use, hills2 artist Erxer1 Opengameart.org free use, grass1 Dreamstime royalty free, grass 2-3 Opengameart.org free use by artists Zabin, Daneekin, Jerel, Hyptosis, Redshrike, Bertram, forest free use by ryankoo97, river & lake Pixlart.com free use, city 1-10 Opengameart.org free use
+// Image credits:grass,grass1-3: Opengameart.org free use by artists Zabin, Daneekin, Jerel, Hyptosis, Redshrike, Bertram. mountain: Artist Darah Cleanpng.com free use. hills: Opengameart.org free use, hills2: artist Erxer1 Opengameart.org free use, grass1: Dreamstime royalty free, grass 2-3: Opengameart.org free use by artists Zabin, Daneekin, Jerel, Hyptosis, Redshrike, Bertram, forest: free use by ryankoo97, river & lake: Pixlart.com free use, city 1-10: Opengameart.org free use
 
 import SwiftUI
 import Combine
@@ -93,6 +93,7 @@ struct MapView: View {
             }
             .padding(.horizontal)
             
+            //button to favorite a map
             FavoriteItButton(isFavorite: favorites.isFavorite(id: saveId)) {
                 toggleAFavorite()
             }
@@ -144,7 +145,7 @@ struct MapView: View {
         }
     }
     
-    
+    //func to psuedorandom make a map
     private func generateRandomMap() {
         var newMap: [String] = []
         newMap.reserveCapacity(100)
@@ -201,12 +202,14 @@ struct MapView: View {
 
         switch selectedEnvironment {
 
+            //my ratio for a city map
         case "city":
             distribution = [
                 ("city", 0.90),
                 ("grass", 0.10)
             ]
 
+            //my ratio for a forest or grassland map
         case "forest/grass":
             distribution = [
                 ("grass", 0.90),
@@ -214,12 +217,14 @@ struct MapView: View {
                 ("river", 0.02)
             ]
 
+            //my ratio for a river or lake map
         case "river/lake":
             distribution = [
                 ("grass", 0.50),
                 ("river", 0.50)
             ]
 
+            //my ratio for a hills or mountain area map
         case "hill/mountain":
             distribution = [
                 ("mountain", 0.60),

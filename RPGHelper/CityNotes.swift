@@ -11,10 +11,12 @@ import Foundation
 import SwiftUI
 import Combine
 
+//var of images for background art choices
 let cityArtChoices = [
     "humantown1", "humantown2", "humantown3", "humantown4", "humantown5", "humantown6", "humantown7", "elf1", "elf2", "dw1", "de1", "de2"
 ]
 
+//struct for variables making up a city, name, other city name, notes and background user can select
 struct CityParts: Codable, Identifiable {
     var id = UUID()
     var name: String
@@ -24,8 +26,10 @@ struct CityParts: Codable, Identifiable {
 }
 
 
+//class for cities and saves to UserDefaults
 class CityNotesStore: ObservableObject {
     
+    //runs after any change in CityParts and saves
     @Published var cities: [CityParts] = [] {
         didSet {
             saveCities()
@@ -34,10 +38,12 @@ class CityNotesStore: ObservableObject {
     
     private let storageKey = "savedCityNotes"
     
+    //loads previously saved cities
     init() {
         loadCities()
     }
     
+    //takes JSON decoded data for use in list
     private func loadCities() {
         if let data = UserDefaults.standard.data(forKey: storageKey),
            let saved = try? JSONDecoder().decode([CityParts].self, from: data) {
@@ -45,12 +51,14 @@ class CityNotesStore: ObservableObject {
         }
     }
     
+    //encoded JSON data is saved in UserDefaults
     private func saveCities() {
         if let data = try? JSONEncoder().encode(cities) {
             UserDefaults.standard.set(data, forKey: storageKey)
         }
     }
     
+    //when city name is typed adds it
     func addCity(name: String) {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         if trimmed.isEmpty { return }
@@ -58,6 +66,7 @@ class CityNotesStore: ObservableObject {
     }
 }
 
+//struct view for CityNotes
 struct CityNotesView : View {
     @EnvironmentObject private var cityStore: CityNotesStore
     @State private var newCityName = ""
@@ -105,15 +114,18 @@ struct CityNotesView : View {
         }
         .alert("New City", isPresented: $showAddAlert) {
             TextField("City name", text: $newCityName)
-            
+        
+        //button to add city secondary name
         Button("Add") {
             cityStore.addCity(name: newCityName)
         }
+        //cancel button
         Button("Cancel", role: .cancel) { }
     }
         .navigationTitle("City Notes")
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden)
+        //background image city0
         .background {
             Color.clear
                 .overlay {
@@ -129,7 +141,9 @@ struct CityNotesView : View {
                 }
         }
     }
-  
+
+
+//struct for View for the individual city's details
 struct CityDetailView: View {
     
     @Binding var city: CityParts
@@ -230,6 +244,7 @@ struct CityDetailView: View {
             }
             .padding()
         }
+        //uses background image if user selected img
         .background {
             Image(city.nameOfArt)
                 .resizable()
@@ -249,6 +264,7 @@ struct CityDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
     
+    //adds user typed notes to a city's detail
     private func addCityNote() {
         let trimmed = newNote.trimmingCharacters(in: .whitespaces)
         if trimmed.isEmpty {
@@ -257,6 +273,7 @@ struct CityDetailView: View {
         city.notes.append(trimmed)
     }
     
+    //adds user typed secondary name to a city's detail
     private func addCityName() {
         let trimmed = newOtherName.trimmingCharacters(in: .whitespaces)
         if trimmed.isEmpty || city.moreNames.contains(trimmed) {

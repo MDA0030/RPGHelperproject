@@ -4,7 +4,7 @@
 //
 //  Created by matt on 10/26/26.
 //
-//  Image credits: drow1-7 Craftpix.net free use, dwarf1-2, elf 2-5, human 2-6, human F1 Fan content for personal use mythjourney.com
+//  Image credits: drow1-7 Craftpix.net free use, dwarf1-2, elf 2-5, human 1-6, human F1 Fan content for free personal use mythjourneys.com
 
 import SwiftUI
 import Combine
@@ -109,7 +109,7 @@ struct NPCGenerator {
         let imageSources: [String: [String]] = [
             "human": [
                 "human1", "humanF1", "human2",
-                "human4", "human6"
+                "human4", "human6", "human5"
             ],
             "elf": [
                 "elf1", "elf2", "elf3", "elf4", "elf5"
@@ -120,6 +120,9 @@ struct NPCGenerator {
             "drow": [
                 "drow1", "drow2", "drow3", "drow4",
                 "drow5", "drow6", "drow7"
+            ],
+            "gnome": [
+                "gnome1", "gnome2"
             ]
         ]
 
@@ -138,6 +141,9 @@ struct NPCGenerator {
 
         case "Drow":
             imageType = "drow"
+            
+        case "Gnome":
+            imageType = "gnome"
 
         default:
             imageType = nil
@@ -197,6 +203,7 @@ struct NPCView: View {
 
                 if let npc = npc {
                     
+                    //button to favorite NPC output
                     FavoriteItButton(
                         isFavorite: favorites.isFavorite(id: saveId))
                      {toggleAFavorite(npc)
@@ -253,6 +260,7 @@ struct NPCView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
     
+    //toggle favorite on or off
     private func toggleAFavorite(_ npc: NPCValues) {
         if let id = saveId, favorites.isFavorite(id: id) {
             favorites.remove(id: id)

@@ -21,30 +21,37 @@ struct ContentView: View {
                         .padding(.bottom, 20)
                     
                     NavigationLink(destination: MapView()) {
+                        //button to Map screen
                         menuButton(title: "Map", icon: "map")
                     }
                     
                     NavigationLink(destination: GoldView()) {
+                        //button to Gold screen
                         menuButton(title: "Gold", icon: "dollarsign.circle")
                     }
                     
                     NavigationLink(destination: StrongholdView()) {
+                        //button to Stronghold screen
                         menuButton(title: "Stronghold", icon: "shield")
                     }
                     
                     NavigationLink(destination: NPCView()) {
+                        //button to NPC screen
                         menuButton(title: "NPC", icon: "person.2")
                     }
                     
                     NavigationLink(destination: CityNotesView()) {
+                        //button to City Notes screen
                         menuButton(title: "City Notes", icon: "building.2")
                     }
                     
                     NavigationLink(destination: MagicItemsView()) {
+                        //button to Magic Items screen
                         menuButton(title: "Magic Items", icon: "wand.and.stars")
                     }
                     
                     NavigationLink(destination: FavoritesView()) {
+                        //button to Favorites screen
                         menuButton(title: "Favorites", icon: "heart.fill")
                     }
                     Spacer()
@@ -55,6 +62,7 @@ struct ContentView: View {
             .background {
                 Color.clear
                     .overlay {
+                        //fantasy theme img for backdrop of main screen
                         Image("mainmenu")
                             .resizable()
                             .scaledToFill()
